@@ -24,7 +24,7 @@ def bad_request(message, error_code=None):
 
 def unauthorized(message):
     response = jsonify({"error": "unauthorized", "message": str(message)})
-    response.status_code = 403
+    response.status_code = 401
     return response
 
 
@@ -44,3 +44,4 @@ def server_error():
     response = jsonify({"error": "Unknown error"})
     response.status_code = 500
     return response
+
